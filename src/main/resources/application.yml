@@ -1,0 +1,29 @@
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: DEBUG
+        type: TRACE
+spring:
+  application:
+    name: erp-christian
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  datasource:
+    validation-query: SELECT 1
+    test-on-borrow: true
+    url: jdbc:sqlserver://127.0.0.1:1433;encrypt=false;trustServerCertificate=true;trustedConnection=true;databaseName=BD_CHRIS
+    username: sa
+    password: 123456
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    hibernate:
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate.format_sql: true
+      hibernate.dialect: org.hibernate.dialect.SQLServerDialect
