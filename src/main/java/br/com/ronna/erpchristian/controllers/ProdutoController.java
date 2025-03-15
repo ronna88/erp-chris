@@ -12,7 +12,6 @@ import java.util.Set;
 
 @RestController
 @RequestMapping("/produtos")
-@CrossOrigin(origins = "*")
 public class ProdutoController {
 
     @Autowired

@@ -4,10 +4,14 @@ import br.com.ronna.erpchristian.dtos.AbritMesaDto;
 import br.com.ronna.erpchristian.dtos.ItensOrcamentoDto;
 import br.com.ronna.erpchristian.models.ItemOrcamentoModel;
 import br.com.ronna.erpchristian.models.OrcamentoModel;
+import br.com.ronna.erpchristian.models.UsuarioModel;
+import br.com.ronna.erpchristian.repositories.UsuarioRepository;
+import br.com.ronna.erpchristian.security.JwtUtil;
 import br.com.ronna.erpchristian.services.ContadorService;
 import br.com.ronna.erpchristian.services.ItensOrcamentoService;
 import br.com.ronna.erpchristian.services.MesaService;
 import br.com.ronna.erpchristian.services.OrcamentoService;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,12 +19,13 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 
 @RestController
 @RequestMapping("/orcamento")
-@CrossOrigin(origins = "*")
+@Log4j2
 public class OrcamentoController {
 
     @Autowired
@@ -31,6 +36,10 @@ public class OrcamentoController {
     private ContadorService contadorService;
     @Autowired
     private MesaService mesaService;
+    @Autowired
+    private JwtUtil jwtUtil;
+    @Autowired
+    private UsuarioRepository usuarioRepository;
 
 
     @GetMapping("/listar")
@@ -48,9 +57,22 @@ public class OrcamentoController {
     }
 
     @PostMapping("/abrirMesa")
-    public ResponseEntity<Object> openTable(@RequestBody AbritMesaDto abritMesaDto) {
+    public ResponseEntity<Object> openTable(@RequestHeader("Authorization") String token , @RequestBody AbritMesaDto abritMesaDto) {
+
+        String jwtToken = token.substring(7);
+
+        String username = jwtUtil.getUsernameFromToken(jwtToken);
+        Optional<UsuarioModel> usuarioModelOptional = usuarioRepository.findByUsername(username);
+        if (!usuarioModelOptional.isPresent()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Usuário não encontrado!");
+        }
+
+        Long userId = usuarioModelOptional.get().getId();
+        String userName = usuarioModelOptional.get().getNome();
 
         // Verificar se mesa está disponível
+        log.info("Verificando se mesa está disponível");
+        log.info("Mesa: " + abritMesaDto.getNum_mesa());
         if (mesaService.isMesaOcupada(abritMesaDto.getNum_mesa())) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body("Mesa já está ocupada!");
         }
@@ -68,8 +90,8 @@ public class OrcamentoController {
         orcamentoModel.setForma_pagamento("A VISTA");
         orcamentoModel.setTipo_venda(0);
         orcamentoModel.setStatus("A");
-        orcamentoModel.setId_vendedor(0); // TODO: id do usuario logado
-        orcamentoModel.setNome_vendedor("nome"); // TODO: nome do usuario logado
+        orcamentoModel.setId_vendedor(userId); // TODO: id do usuario logado
+        orcamentoModel.setNome_vendedor(userName); // TODO: nome do usuario logado
         orcamentoModel.setMao_de_obra(0.0);
         orcamentoModel.setComanda(abritMesaDto.getNum_mesa());
         orcamentoModel.setEntregar(0);

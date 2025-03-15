@@ -28,3 +28,7 @@ spring:
     properties:
       hibernate.format_sql: true
       hibernate.dialect: org.hibernate.dialect.SQLServerDialect
+
+jwt:
+  secret: minhaChaveSuperSecreta3cd773da1b914894838894bd2be4e7d0
+  expiration: 7200000
