@@ -48,6 +48,10 @@ public class OrcamentoServiceImpl implements OrcamentoService {
 
     @Override
     public boolean exists(long numOrc) {
-        return orcamentoRepository.existsByNum_orc(numOrc);
+
+        if (orcamentoRepository.existsByNum_orc(numOrc) == 0) {
+            return false;
+        }
+        return true;
     }
 }

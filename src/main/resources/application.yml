@@ -14,7 +14,8 @@ spring:
   datasource:
     validation-query: SELECT 1
     test-on-borrow: true
-    url: jdbc:sqlserver://127.0.0.1:1433;encrypt=false;trustServerCertificate=true;trustedConnection=true;databaseName=BD_CHRIS
+    #url: jdbc:sqlserver://127.0.0.1:1433;encrypt=false;trustServerCertificate=true;trustedConnection=true;databaseName=BD_CHRIS
+    url: jdbc:sqlserver://DESKTOP-FNRL230:1434;encrypt=false;trustServerCertificate=true;trustedConnection=true;databaseName=BD_CHRIS
     username: sa
     password: 123456
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver

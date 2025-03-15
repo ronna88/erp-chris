@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Set;
 
 @Service
 public class ProdutoServiceImpl implements ProdutoService {
@@ -18,5 +19,20 @@ public class ProdutoServiceImpl implements ProdutoService {
     @Override
     public List<ProdutoModel> listar() {
         return produtoRepository.findAllProdutos();
+    }
+
+    @Override
+    public Set<String> listarGrupos() {
+        return produtoRepository.findAllGrupos();
+    }
+
+    @Override
+    public Set<ProdutoModel> listarPorGrupo(String grupoNome) {
+        return produtoRepository.findByGrupoNome(grupoNome);
+    }
+
+    @Override
+    public String getImagem(long id) {
+        return produtoRepository.getImageUrl(id);
     }
 }

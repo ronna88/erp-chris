@@ -30,6 +30,9 @@ public interface OrcamentoRepository extends JpaRepository<OrcamentoModel, Long>
     @Query(value = "SELECT o.status FROM orcamento o WHERE o.num_orc = ?1", nativeQuery = true)
     String isOrcamentoAberto(int numOrc);
 
-    @Query(value = "SELECT CASE WHEN COUNT(o) > 0 THEN true ELSE false END FROM orcamento o WHERE o.num_orc = ?1", nativeQuery = true)
-    boolean existsByNum_orc(long numOrc);
+    @Query(value = "SELECT CASE WHEN COUNT(o.num_orc) > 0 THEN 1 ELSE 0 END FROM orcamento o WHERE o.num_orc = ?1", nativeQuery = true)
+    Integer existsByNum_orc(long numOrc);
+
+
+
 }

@@ -8,6 +8,6 @@ import java.util.Set;
 
 public interface ItensOrcamentoRepository extends JpaRepository<ItemOrcamentoModel, Long> {
 
-    @Query(value = "SELECT * FROM item_orcamento io WHERE io.pedido_id = ?1", nativeQuery = true)
+    @Query(value = "SELECT * FROM itensOrcamento i WHERE i.pedido_id = ?1", nativeQuery = true)
     Set<ItemOrcamentoModel> findByPedidoId(long pedidoId);
 }

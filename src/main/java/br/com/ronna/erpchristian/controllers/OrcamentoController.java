@@ -20,6 +20,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 @RestController
 @RequestMapping("/orcamento")
+@CrossOrigin(origins = "*")
 public class OrcamentoController {
 
     @Autowired
@@ -40,7 +41,6 @@ public class OrcamentoController {
 
     @GetMapping("/{num_orc}/itens")
     public ResponseEntity<Object> getItensOrcamento(@PathVariable long num_orc) {
-        // Verificar se orcamento existe
         if (!orcamentoService.exists(num_orc)) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Orçamento não encontrado!");
         }
@@ -114,6 +114,26 @@ public class OrcamentoController {
         System.out.println(valorTotal.get());
         System.out.println("teste");
         orcamentoModel.setValor(valorTotal.get());
+        orcamentoService.update(orcamentoModel);
+
+        return ResponseEntity.status(HttpStatus.OK).body("Item(s) adicionado com sucesso");
+    }
+
+    @PostMapping("/{num_orc}/addItem1")
+    public ResponseEntity<Object> addItemMesa1(@PathVariable int num_orc, @RequestBody ItemOrcamentoModel itemOrcamento) {
+
+        // Verifica num_orc está aberto
+        if( !orcamentoService.isOrcamentoAberto(num_orc)) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Orçamento não está aberto!");
+        }
+
+
+
+        itensOrcamentoService.save(itemOrcamento);
+
+        // atualizar o valor total do orcamento
+        OrcamentoModel orcamentoModel = orcamentoService.findByNumOrc(num_orc);
+        orcamentoModel.setValor(orcamentoModel.getValor() + itemOrcamento.getPreco_liquido());
         orcamentoService.update(orcamentoModel);
 
         return ResponseEntity.status(HttpStatus.OK).body("Item(s) adicionado com sucesso");

@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
+import java.util.Set;
 
 @Service
 public class MesaServiceImpl implements MesaService {
@@ -21,7 +22,6 @@ public class MesaServiceImpl implements MesaService {
 
     @Override
     public void updateMesa(long num_pedido, int num_mesa,  int status) {
-        // TODO Auto-generated method stub
         mesasRepository.saveMesa(num_pedido, num_mesa, status);
     }
 
@@ -32,5 +32,21 @@ public class MesaServiceImpl implements MesaService {
         } else {
             return false;
        }
+    }
+
+    @Override
+    public Set<MesasModel> listarMesas() {
+        return mesasRepository.listarMesas();
+    }
+
+    @Override
+    public Long getNumPedido(int numMesa) {
+        return mesasRepository.getPedido(numMesa);
+    }
+
+    @Override
+    public int findMesaByPedido(long numPedido) {
+        Integer numMesa = mesasRepository.findMesaByPedido(numPedido);
+        return numMesa != null ? numMesa : -1;
     }
 }
