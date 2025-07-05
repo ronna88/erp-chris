@@ -1,16 +1,30 @@
+server:
+  port: 7001
+
 logging:
   level:
     org:
       hibernate:
-        SQL: DEBUG
+        SQL: INFO
         type: TRACE
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
 spring:
   application:
     name: erp-christian
-  data:
-    redis:
-      host: localhost
-      port: 6379
+  security:
+    user:
+      name: admin
+      password: admin123
+
+
   datasource:
     validation-query: SELECT 1
     test-on-borrow: true
@@ -32,3 +46,9 @@ spring:
 jwt:
   secret: minhaChaveSuperSecreta3cd773da1b914894838894bd2be4e7d0
   expiration: 7200000
+
+cors:
+  allowed-origins:
+    - http://localhost:3000
+    - http://192.168.5.158:3000
+    - http://DESKTOP-FNRL230:3000

@@ -21,6 +21,8 @@ public class ProdutoModel {
 
     private String grupo_nome;
 
+    private String subgrupo_nome;
+
     private int grupo_id;
 
     private String unidade;
@@ -42,6 +44,8 @@ public class ProdutoModel {
     private int pis;
 
     private int cofins;
+
+    private int produto_cozinha;
 
 
 

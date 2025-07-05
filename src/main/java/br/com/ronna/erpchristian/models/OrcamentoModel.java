@@ -34,6 +34,8 @@ public class OrcamentoModel {
 
     private String nome_vendedor; // nome do usuario logado
 
+    private String observacao;
+
     private double mao_de_obra; // 0.00
 
     private int comanda; // num_mesa

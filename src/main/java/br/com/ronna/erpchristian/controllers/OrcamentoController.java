@@ -5,6 +5,7 @@ import br.com.ronna.erpchristian.dtos.ItensOrcamentoDto;
 import br.com.ronna.erpchristian.models.ItemOrcamentoModel;
 import br.com.ronna.erpchristian.models.OrcamentoModel;
 import br.com.ronna.erpchristian.models.UsuarioModel;
+import br.com.ronna.erpchristian.repositories.ProdutoRepository;
 import br.com.ronna.erpchristian.repositories.UsuarioRepository;
 import br.com.ronna.erpchristian.security.JwtUtil;
 import br.com.ronna.erpchristian.services.ContadorService;
@@ -40,6 +41,8 @@ public class OrcamentoController {
     private JwtUtil jwtUtil;
     @Autowired
     private UsuarioRepository usuarioRepository;
+    @Autowired
+    private ProdutoRepository produtoRepository;
 
 
     @GetMapping("/listar")
@@ -83,6 +86,7 @@ public class OrcamentoController {
 
         // criar um orcamento
         OrcamentoModel orcamentoModel = new OrcamentoModel();
+        orcamentoModel.setObservacao(abritMesaDto.getObservacao());
         orcamentoModel.setNum_orc(num_orc);
         orcamentoModel.setData_pedido(LocalDateTime.now(ZoneId.of("America/Sao_Paulo")));
         orcamentoModel.setValor(0.0);
@@ -125,6 +129,16 @@ public class OrcamentoController {
         AtomicReference<Double> valorTotal = new AtomicReference<>(0.0);
         // atualizar a tabela itensOrcamento
         itensOrcamentoSet.forEach(item -> {
+            // Verifica se o produto é marcado para impressao na cozinha
+            var produtoOptional = produtoRepository.findById((int) item.getProduto_id());
+            if (produtoOptional.isEmpty()) {
+                throw new RuntimeException("Produto não encontrado: " + item.getProduto_id());
+            }
+            if (produtoOptional.get().getProduto_cozinha() == 1) {
+                item.setImprimir(1);
+            } else {
+                item.setImprimir(0);
+            }
             valorTotal.set(valorTotal.get() + item.getPreco_liquido());
             itensOrcamentoService.save(item);
         });
@@ -148,6 +162,21 @@ public class OrcamentoController {
         if( !orcamentoService.isOrcamentoAberto(num_orc)) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body("Orçamento não está aberto!");
         }
+
+        // Verifica se o produto é marcado para impressao na cozinha
+        var produtoOptional = produtoRepository.findById((int) itemOrcamento.getProduto_id());
+        if (produtoOptional.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Produto não encontrado: " + itemOrcamento.getProduto_id());
+        }
+        if (produtoOptional.get().getProduto_cozinha() == 1) {
+            itemOrcamento.setImprimir(1);
+        } else {
+            itemOrcamento.setImprimir(0);
+        }
+        log.info("Adicionando item ao orçamento: " + itemOrcamento);
+        log.info("Orçamento número: " + num_orc);
+        log.info("Observação: " + itemOrcamento.getObservacao());
+        log.info("Imprimir: " + itemOrcamento.getImprimir());
 
 
 

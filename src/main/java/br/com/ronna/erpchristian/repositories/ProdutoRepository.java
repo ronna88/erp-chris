@@ -11,18 +11,18 @@ import java.util.Set;
 @Repository
 public interface ProdutoRepository extends JpaRepository<ProdutoModel, Integer> {
 
-    @Query(value = "SELECT p.id, p.nome, p.preco_vista, p.cod_barras, p.grupo_nome, p.grupo_id, p.unidade, " +
+    @Query(value = "SELECT p.id, p.nome, p.preco_vista, p.cod_barras, p.grupo_nome, p.subgrupo_nome, p.grupo_id, p.unidade, " +
             "p.icms, p.por_substituicao, p.ipi, p.cfop, p.cst_entrada, p.cst_saida, " +
-            "p.ncm, p.pis, p.cofins FROM Produto p", nativeQuery = true)
+            "p.ncm, p.pis, p.cofins, p.produto_cozinha FROM Produto p", nativeQuery = true)
     List<ProdutoModel> findAllProdutos();
 
-    @Query(value = "select distinct grupo_nome from Produto", nativeQuery = true)
+    @Query(value = "select distinct subgrupo_nome from Produto", nativeQuery = true)
     Set<String> findAllGrupos();
 
-    @Query(value = "SELECT p.id, p.nome, p.preco_vista, p.cod_barras, p.grupo_nome, p.grupo_id, p.unidade, " +
+    @Query(value = "SELECT p.id, p.nome, p.preco_vista, p.cod_barras, p.subgrupo_nome, p.grupo_nome, p.grupo_id, p.unidade, " +
             "p.icms, p.por_substituicao, p.ipi, p.cfop, p.cst_entrada, p.cst_saida, " +
-            "p.ncm, p.pis, p.cofins FROM Produto p WHERE p.grupo_nome =?1", nativeQuery = true)
-    Set<ProdutoModel> findByGrupoNome(String grupoNome);
+            "p.ncm, p.pis, p.cofins, p.produto_cozinha FROM Produto p WHERE p.subgrupo_nome =?1", nativeQuery = true)
+    Set<ProdutoModel> findByGrupoNome(String subgrupo_nome);
 
     @Query(value = "SELECT p.caminho_local FROM ProdutoImagem p WHERE p.cod_produto = ?1", nativeQuery = true)
     String getImageUrl(long id);

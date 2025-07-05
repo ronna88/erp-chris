@@ -43,4 +43,6 @@ public class ItemOrcamentoModel {
     private int senha = 0;
 
     private double valor_pago = 0.00;
+
+    private String observacao;
 }
