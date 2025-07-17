@@ -40,7 +40,7 @@ public class ItemOrcamentoModel {
 
     private int id_itens_monitor_preparo = 0;
 
-    private int senha = 0;
+    private String senha ="0";
 
     private double valor_pago = 0.00;
 
