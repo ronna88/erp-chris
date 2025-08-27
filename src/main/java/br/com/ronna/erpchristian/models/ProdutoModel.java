@@ -47,6 +47,8 @@ public class ProdutoModel {
 
     private int produto_cozinha;
 
+    private int exibe_obs_app;
+
 
 
 
